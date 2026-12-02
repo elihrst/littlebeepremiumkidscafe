@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="bg" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little bee Premium — Семейно кафене и детски кът | София, ул. „Боян Петров“ 11</title>
+    <meta name="description" content="Little bee Premium в кв. Манастирски ливади, ул. „Боян Петров“ 11, 1404 София. Светъл дизайнерски салон с панорамни прозорци, безопасна детска зона за деца 1+ г. и уютно кафене. Рейтинг 4,9 ★.">
+
+    <!-- Google Fonts with Cyrillic Support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF6F0',
+                        sand: '#F2EAE0',
+                        sandDeep: '#E5D9C8',
+                        honey: '#C8963E',
+                        honeyDark: '#A87928',
+                        espresso: '#2C241E',
+                        cocoa: '#5C4F45',
+                        sage: '#6E7F6B',
+                        sageLight: '#E8EDE7',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        editorial: '0 24px 50px -20px rgba(44, 36, 30, 0.12)',
+                        soft: '0 10px 30px -10px rgba(44, 36, 30, 0.06)',
+                        honey: '0 14px 32px -8px rgba(200, 150, 62, 0.36)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF6F0;
+            color: #2C241E;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .editorial-canvas {
+            background-color: #FAF6F0;
+            background-image:
+                radial-gradient(circle at 10% 8%, rgba(200, 150, 62, 0.10), transparent 38%),
+                radial-gradient(circle at 90% 16%, rgba(110, 127, 107, 0.10), transparent 36%),
+                radial-gradient(rgba(44, 36, 30, 0.04) 1px, transparent 0);
+            background-size: 100% 100%, 100% 100%, 28px 28px;
+        }
+
+        .zone-tab-active {
+            background-color: #2C241E !important;
+            color: #FAF6F0 !important;
+            border-color: #2C241E !important;
+        }
+
+        .review-filter-active {
+            background-color: #C8963E !important;
+            color: #FAF6F0 !important;
+            border-color: #C8963E !important;
+        }
+
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-gentle {
+            animation: floatGentle 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="editorial-canvas antialiased selection:bg-honey selection:text-cream pb-20 sm:pb-0">
+
+    <!-- ===================================================================== -->
+    <!-- MINIMAL STICKY HEADER                                                 -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-cream/90 border-b border-espresso/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+            <!-- Custom Bespoke Brand Logo (Crown + Line-Art Honeybee + Botanical Leaves) -->
+            <a href="#hero" class="flex items-center gap-3 group shrink-0">
+                <div class="w-12 h-12 rounded-2xl bg-sand border border-honey/40 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+                    <svg viewBox="0 0 100 100" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Little bee Premium лого">
+                        <!-- Minimalist Botanical Wreath -->
+                        <path d="M24 72C16 61 15 44 23 31" stroke="#6E7F6B" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M76 72C84 61 85 44 77 31" stroke="#6E7F6B" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M18 52C13 49 12 43 16 40C19 43 20 48 18 52Z" fill="#6E7F6B"/>
+                        <path d="M82 52C87 49 88 43 84 40C81 43 80 48 82 52Z" fill="#6E7F6B"/>
+
+                        <!-- Delicate Golden Crown -->
+                        <path d="M36 27L40 17L50 24L60 17L64 27H36Z" fill="#C8963E" stroke="#2C241E" stroke-width="1.7" stroke-linejoin="round"/>
+                        <circle cx="40" cy="15" r="1.6" fill="#C8963E"/>
+                        <circle cx="50" cy="14" r="1.8" fill="#C8963E"/>
+                        <circle cx="60" cy="15" r="1.6" fill="#C8963E"/>
+
+                        <!-- Line-Art Wings -->
+                        <ellipse cx="35" cy="48" rx="13" ry="7.5" transform="rotate(-22 35 48)" fill="#FFFFFF" stroke="#2C241E" stroke-width="1.7"/>
+                        <ellipse cx="65" cy="48" rx="13" ry="7.5" transform="rotate(22 65 48)" fill="#FFFFFF" stroke="#2C241E" stroke-width="1.7"/>
+
+                        <!-- Honeybee Body -->
+                        <ellipse cx="50" cy="57" rx="13.5" ry="18.5" fill="#FAF6F0" stroke="#2C241E" stroke-width="1.9"/>
+                        <path d="M38 51H62" stroke="#C8963E" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M37 58.5H63" stroke="#2C241E" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M39.5 66H60.5" stroke="#C8963E" stroke-width="3" stroke-linecap="round"/>
+
+                        <!-- Gentle Face -->
+                        <circle cx="45.5" cy="43.5" r="1.5" fill="#2C241E"/>
+                        <circle cx="54.5" cy="43.5" r="1.5" fill="#2C241E"/>
+                        <path d="M47.5 46.5C49 48 51 48 52.5 46.5" stroke="#2C241E" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-none tracking-tight">Little bee</span>
+                        <span class="px-2 py-0.5 rounded-full bg-honey/20 text-honeyDark text-[10px] font-extrabold uppercase tracking-widest">Premium</span>
+                    </div>
+                    <p class="text-[11px] text-cocoa font-semibold mt-0.5">кв. Манастирски ливади • ул. „Боян Петров“ 11</p>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-espresso/85">
+                <a href="#why-us" class="hover:text-honeyDark transition-colors">За нас</a>
+                <a href="#space" class="hover:text-honeyDark transition-colors">Пространството</a>
+                <a href="#atmosphere" class="hover:text-honeyDark transition-colors">Атмосфера</a>
+                <a href="#reviews" class="hover:text-honeyDark transition-colors">Отзиви</a>
+                <a href="#contacts" class="hover:text-honeyDark transition-colors">Контакти</a>
+            </nav>
+
+            <!-- Live Status Pill + Direct Call Button + Mobile Hamburger -->
+            <div class="flex items-center gap-2.5">
+                <div id="live-status-pill" class="hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand border border-espresso/10 text-xs font-bold text-espresso">
+                    <span id="live-status-dot" class="w-2.5 h-2.5 rounded-full bg-sage"></span>
+                    <span id="live-status-text">11:00–19:00</span>
+                </div>
+
+                <a href="tel:+359884846346" class="px-4 sm:px-5 py-2.5 rounded-2xl bg-espresso text-cream hover:bg-cocoa transition-all shadow-xs font-bold text-xs sm:text-sm flex items-center gap-2">
+                    <span>📞</span>
+                    <span>Обадете се: 088 484 6346</span>
+                </a>
+
+                <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-sand border border-espresso/15 text-espresso" aria-label="Отвори менюто">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-sand border-t border-espresso/10 px-4 py-4 space-y-2">
+            <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-cream border border-espresso/10 text-xs font-bold text-espresso mb-2">
+                <span id="mobile-status-dot" class="w-2.5 h-2.5 rounded-full bg-sage"></span>
+                <span id="mobile-status-text">Всеки ден 11:00–19:00</span>
+            </div>
+            <a href="#why-us" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-bold text-espresso hover:bg-cream">За нас</a>
+            <a href="#space" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-bold text-espresso hover:bg-cream">Пространството</a>
+            <a href="#atmosphere" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-bold text-espresso hover:bg-cream">Атмосфера</a>
+            <a href="#reviews" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-bold text-espresso hover:bg-cream">Отзиви (4,9 ★)</a>
+            <a href="#contacts" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-bold text-espresso hover:bg-cream">Контакти и адрес</a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- HERO SECTION                                                          -->
+    <!-- ===================================================================== -->
+    <section id="hero" class="py-12 sm:py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left 7 Cols: Editorial Headline, Storytelling Subtitle & Direct Contact -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 px-4 py-2 rounded-full bg-sand border border-honey/40 text-xs font-bold text-espresso">
+                        <span class="px-2.5 py-0.5 rounded-full bg-honey text-cream font-extrabold">4,9 ★</span>
+                        <span>35 отзива в Google</span>
+                        <span class="text-espresso/30">•</span>
+                        <span class="text-sage font-extrabold">Подходящо за деца 1+ г.</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-6xl lg:text-[64px] font-bold text-espresso leading-[1.05]">
+                        Място, където <span class="italic text-honeyDark">детският смях</span> среща спокойствието на родителите
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-cocoa max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
+                        В сърцето на <strong>кв. Манастирски ливади</strong> (<strong>ул. „Боян Петров“ 11, 1404 София</strong>) създадохме светло бутиково пространство, в което малките откриватели играят безопасно пред очите ви, а вие се наслаждавате на ароматно кафе в просторен, слънчев салон.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-xs font-bold text-espresso">
+                        <span class="px-3.5 py-2 rounded-xl bg-sand border border-espresso/10">☀️ Панорамна дневна светлина</span>
+                        <span class="px-3.5 py-2 rounded-xl bg-sand border border-espresso/10">👁️ Видимост от всяка маса</span>
+                        <span class="px-3.5 py-2 rounded-xl bg-sand border border-espresso/10">🕒 Всеки ден 11:00–19:00 ч.</span>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="tel:+359884846346" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-honey text-cream font-extrabold text-sm sm:text-base hover:bg-honeyDark transition-all shadow-honey text-center">
+                            📞 Обадете се: 088 484 6346
+                        </a>
+                        <a href="https://maps.app.goo.gl/eFzvwpVq8v1Hb7VY6?g_st=ic" target="_blank" rel="noopener" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-sand text-espresso border border-espresso/15 font-bold text-sm sm:text-base hover:bg-white transition-all text-center">
+                            📍 Google Карти • ул. „Боян Петров“ 11
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right 5 Cols: Sunlit Architectural Interior Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative max-w-md mx-auto">
+                        <div class="rounded-[2.25rem] bg-sand border border-honey/35 p-6 sm:p-7 shadow-editorial">
+                            <div class="flex items-center justify-between text-xs font-bold mb-3">
+                                <span class="px-3 py-1 rounded-full bg-cream text-espresso border border-espresso/10">ул. „Боян Петров“ 11 • София</span>
+                                <span class="text-honeyDark font-extrabold">Слънчев салон</span>
+                            </div>
+
+                            <!-- Bespoke Architectural SVG matching the real interior photo -->
+                            <div class="rounded-3xl bg-cream border border-espresso/10 p-3 my-2 float-gentle">
+                                <svg viewBox="0 0 360 250" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Илюстрация на интериора на Little bee Premium">
+                                    <rect width="360" height="250" rx="18" fill="#FAF6F0"/>
+                                    <!-- Warm oak floor -->
+                                    <path d="M0 164H360V250H0V164Z" fill="#EDE3D5"/>
+
+                                    <!-- Left & Right Floor-to-Ceiling Windows -->
+                                    <rect x="22" y="18" width="138" height="134" rx="8" fill="#EBF2F5" stroke="#2C241E" stroke-width="1.8"/>
+                                    <line x1="91" y1="18" x2="91" y2="152" stroke="#2C241E" stroke-width="1.8"/>
+                                    <!-- Natural sunlight shafts -->
+                                    <polygon points="34,22 132,22 175,164 68,164" fill="#C8963E" fill-opacity="0.14"/>
+
+                                    <!-- Sheer white curtains -->
+                                    <path d="M16 16C24 60 18 110 22 156H40C36 110 42 60 34 16H16Z" fill="#FFFFFF" fill-opacity="0.9"/>
+                                    <path d="M144 16C152 60 146 110 150 156H168C164 110 170 60 162 16H144Z" fill="#FFFFFF" fill-opacity="0.9"/>
+
+                                    <rect x="192" y="18" width="146" height="134" rx="8" fill="#EBF2F5" stroke="#2C241E" stroke-width="1.8"/>
+                                    <path d="M188 16C196 60 190 110 194 156H212C208 110 214 60 206 16H188Z" fill="#FFFFFF" fill-opacity="0.9"/>
+                                    <path d="M320 16C328 60 322 110 326 156H344C340 110 346 60 338 16H320Z" fill="#FFFFFF" fill-opacity="0.9"/>
+
+                                    <!-- Fenced Soft-Play Area & Ball Pit (Left Foreground) -->
+                                    <g transform="translate(14, 145)">
+                                        <rect x="6" y="26" width="124" height="58" rx="14" fill="#E8EDE7" stroke="#6E7F6B" stroke-width="1.8"/>
+                                        <circle cx="28" cy="48" r="6.5" fill="#C8963E"/>
+                                        <circle cx="44" cy="44" r="6.5" fill="#6E7F6B"/>
+                                        <circle cx="60" cy="50" r="6.5" fill="#E5D9C8"/>
+                                        <circle cx="76" cy="45" r="6.5" fill="#C8963E"/>
+                                        <circle cx="92" cy="49" r="6.5" fill="#D58E7E"/>
+                                        <circle cx="36" cy="60" r="6.5" fill="#FFFFFF"/>
+                                        <circle cx="52" cy="62" r="6.5" fill="#C8963E"/>
+                                        <circle cx="68" cy="59" r="6.5" fill="#6E7F6B"/>
+                                        <circle cx="84" cy="61" r="6.5" fill="#E5D9C8"/>
+                                        <!-- Wooden Picket Fence -->
+                                        <path d="M0 32H134M0 54H134" stroke="#D7C7B2" stroke-width="3"/>
+                                        <rect x="8" y="22" width="7" height="44" rx="3" fill="#FAF6F0" stroke="#2C241E" stroke-width="1.3"/>
+                                        <rect x="28" y="22" width="7" height="44" rx="3" fill="#FAF6F0" stroke="#2C241E" stroke-width="1.3"/>
+                                        <rect x="48" y="22" width="7" height="44" rx="3" fill="#FAF6F0" stroke="#2C241E" stroke-width="1.3"/>
+                                        <rect x="68" y="22" width="7" height="44" rx="3" fill="#FAF6F0" stroke="#2C241E" stroke-width="1.3"/>
+                                        <rect x="88" y="22" width="7" height="44" rx="3" fill="#FAF6F0" stroke="#2C241E" stroke-width="1.3"/>
+                                        <rect x="108" y="22" width="7" height="44" rx="3" fill="#FAF6F0" stroke="#2C241E" stroke-width="1.3"/>
+                                    </g>
+
+                                    <!-- Upholstered Beige Chairs & Wooden Cafe Table (Right Foreground) -->
+                                    <g transform="translate(182, 134)">
+                                        <path d="M12 36C12 22 20 16 30 16C40 16 46 22 46 36V56H12V36Z" fill="#D5C6B3" stroke="#2C241E" stroke-width="1.7"/>
+                                        <line x1="18" y1="56" x2="14" y2="86" stroke="#2C241E" stroke-width="2" stroke-linecap="round"/>
+                                        <line x1="40" y1="56" x2="44" y2="86" stroke="#2C241E" stroke-width="2" stroke-linecap="round"/>
+
+                                        <path d="M110 36C110 22 118 16 128 16C138 16 144 22 144 36V56H110V36Z" fill="#D5C6B3" stroke="#2C241E" stroke-width="1.7"/>
+                                        <line x1="116" y1="56" x2="112" y2="86" stroke="#2C241E" stroke-width="2" stroke-linecap="round"/>
+                                        <line x1="138" y1="56" x2="142" y2="86" stroke="#2C241E" stroke-width="2" stroke-linecap="round"/>
+
+                                        <rect x="34" y="42" width="88" height="8" rx="4" fill="#C49A6C" stroke="#2C241E" stroke-width="1.7"/>
+                                        <rect x="75" y="50" width="6" height="36" fill="#2C241E"/>
+                                        <rect x="58" y="84" width="40" height="5" rx="2.5" fill="#2C241E"/>
+
+                                        <!-- Coffee Cup & Botanical Vase -->
+                                        <rect x="50" y="33" width="11" height="9" rx="2" fill="#FFFFFF" stroke="#2C241E" stroke-width="1.4"/>
+                                        <path d="M84 42L87 30H93L96 42H84Z" fill="#6E7F6B"/>
+                                        <circle cx="90" cy="26" r="3.8" fill="#C8963E"/>
+                                    </g>
+                                </svg>
+                            </div>
+
+                            <div class="pt-3 border-t border-espresso/10 flex items-center justify-between text-xs">
+                                <span class="font-bold text-espresso">Спокойна бутикова обстановка</span>
+                                <span class="font-extrabold text-sage">Отворено Понеделник – Неделя</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- "ЗАЩО LITTLE BEE PREMIUM" — 4 EDITORIAL PHILOSOPHY PILLARS            -->
+    <!-- ===================================================================== -->
+    <section id="why-us" class="py-16 sm:py-22 bg-sand/75 border-y border-espresso/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-honey/20 text-honeyDark text-xs font-extrabold uppercase tracking-widest">
+                    Защо Little bee Premium
+                </span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-espresso">
+                    Дизайн, създаден с мисъл за вас и вашето дете
+                </h2>
+                <p class="text-sm sm:text-base text-cocoa leading-relaxed">
+                    Вярваме, че семейното излизане трябва да носи радост и на двете страни — без компромис с естетиката, чистотата и усещането за домашен уют.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Pillar 1 -->
+                <article class="rounded-[2rem] bg-cream p-7 border border-espresso/10 shadow-soft space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-honey/15 text-honeyDark flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">Светлина и простор</h3>
+                    <p class="text-xs sm:text-sm text-cocoa leading-relaxed">
+                        Панорамни прозорци, естествена дневна светлина и уютна скандинавско-медена естетика без крещящи цветове и визуален шум.
+                    </p>
+                </article>
+
+                <!-- Pillar 2 -->
+                <article class="rounded-[2rem] bg-cream p-7 border border-espresso/10 shadow-soft space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-sageLight text-sage flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">Пълна видимост и спокойствие</h3>
+                    <p class="text-xs sm:text-sm text-cocoa leading-relaxed">
+                        Ограденият детски кът се вижда от всяка маса — пиете кафето си топло и спокойно, докато детето ви е буквално пред очите ви.
+                    </p>
+                </article>
+
+                <!-- Pillar 3 -->
+                <article class="rounded-[2rem] bg-cream p-7 border border-espresso/10 shadow-soft space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-honey/15 text-honeyDark flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">Създадено и за най-малките (1+ г.)</h3>
+                    <p class="text-xs sm:text-sm text-cocoa leading-relaxed">
+                        Безопасна, мека среда с басейн с топчета и подбрани играчки, съобразена специално с прохождащи деца и малки откриватели.
+                    </p>
+                </article>
+
+                <!-- Pillar 4 -->
+                <article class="rounded-[2rem] bg-cream p-7 border border-espresso/10 shadow-soft space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-sageLight text-sage flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">Уют за споделени моменти</h3>
+                    <p class="text-xs sm:text-sm text-cocoa leading-relaxed">
+                        Идеално място както за спонтанна следобедна разходка и среща с приятели, така и за красиви семейни поводи и рождени дни.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE SPACE EXPLORER ("РАЗГЛЕДАЙТЕ ПРОСТРАНСТВОТО")              -->
+    <!-- ===================================================================== -->
+    <section id="space" class="py-16 sm:py-22">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-sageLight text-sage text-xs font-extrabold uppercase tracking-widest">
+                    Разгледайте пространството
+                </span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-espresso">
+                    Три хармонични зони под един покрив
+                </h2>
+                <p class="text-sm sm:text-base text-cocoa">
+                    Изберете зона, за да научите повече за детайлите, атмосферата и удобствата в Little bee Premium.
+                </p>
+            </div>
+
+            <!-- Interactive Zone Switcher Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
+                <button type="button" onclick="selectZone('salon')" id="zone-btn-salon" class="zone-tab zone-tab-active px-5 py-3 rounded-2xl bg-sand text-espresso border border-espresso/15 text-xs sm:text-sm font-bold transition-all">
+                    ☕ Слънчевият салон и кафе
+                </button>
+                <button type="button" onclick="selectZone('play')" id="zone-btn-play" class="zone-tab px-5 py-3 rounded-2xl bg-sand text-espresso border border-espresso/15 text-xs sm:text-sm font-bold transition-all">
+                    🧸 Защитената детска зона
+                </button>
+                <button type="button" onclick="selectZone('events')" id="zone-btn-events" class="zone-tab px-5 py-3 rounded-2xl bg-sand text-espresso border border-espresso/15 text-xs sm:text-sm font-bold transition-all">
+                    ✨ Кът за семейни тържества
+                </button>
+            </div>
+
+            <!-- Dynamic Zone Showcase Card -->
+            <div id="zone-showcase-container" class="rounded-[2.25rem] bg-sand border border-espresso/10 p-6 sm:p-10 lg:p-12 shadow-editorial">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- "КАК ПРОТИЧА ЕДНО ПОСЕЩЕНИЕ" — 3 GENTLE STEPS (NO PRICES)             -->
+    <!-- ===================================================================== -->
+    <section id="atmosphere" class="py-16 sm:py-22 bg-espresso text-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12 space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-honey/20 text-honey text-xs font-extrabold uppercase tracking-widest">
+                    Вашето преживяване
+                </span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-cream">
+                    Как протича едно посещение при нас
+                </h2>
+                <p class="text-sm sm:text-base text-cream/80 leading-relaxed">
+                    Всичко е организирано леко, ненатрапчиво и с внимание към детайла — независимо дали идвате за сутрешно кафе или планирате личен празник.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Step 1 -->
+                <div class="rounded-[2rem] bg-cream/5 border border-cream/15 p-7 space-y-4">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-honey text-cream font-serif text-2xl font-bold">
+                        1
+                    </span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cream">
+                        Свободно посещение за игра и кафе
+                    </h3>
+                    <p class="text-xs sm:text-sm text-cream/80 leading-relaxed">
+                        Заповядайте всеки ден между 11:00 и 19:00 ч. Настанете се на удобна маса до панорамните прозорци, поръчайте любима напитка и оставете детето да изследва безопасния детски кът.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="rounded-[2rem] bg-cream/5 border border-cream/15 p-7 space-y-4">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-honey text-cream font-serif text-2xl font-bold">
+                        2
+                    </span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cream">
+                        Индивидуални празници по предварителна уговорка
+                    </h3>
+                    <p class="text-xs sm:text-sm text-cream/80 leading-relaxed">
+                        Предстои ви рожден ден, прощъпулник или семейно събиране? Обсъждаме заедно вашия повод, броя гости и желаната атмосфера, за да подготвим салона специално за вас.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="rounded-[2rem] bg-cream/5 border border-cream/15 p-7 space-y-4">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-honey text-cream font-serif text-2xl font-bold">
+                        3
+                    </span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cream">
+                        Директна връзка по телефона за въпроси и свободни часове
+                    </h3>
+                    <p class="text-xs sm:text-sm text-cream/80 leading-relaxed">
+                        Обадете ни се директно на <a href="tel:+359884846346" class="text-honey font-bold underline">088 484 6346</a> — с радост ще ви разкажем повече, ще проверим заетостта на салона и ще запазим удобен за вас час.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- GUEST REVIEWS SECTION (4,9 ★ FROM 35 GOOGLE REVIEWS)                  -->
+    <!-- ===================================================================== -->
+    <section id="reviews" class="py-16 sm:py-22">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+                <div>
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-honey/20 text-honeyDark text-xs font-extrabold uppercase tracking-widest mb-2">
+                        Отзиви в Google
+                    </span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-bold text-espresso">
+                        Какво споделят родителите
+                    </h2>
+                </div>
+
+                <div class="flex items-center gap-3.5 px-5 py-3.5 rounded-2xl bg-sand border border-honey/40 self-start md:self-auto">
+                    <span class="font-serif text-4xl font-bold text-espresso">4,9</span>
+                    <div>
+                        <p class="text-honeyDark text-sm font-extrabold tracking-wider">★★★★★</p>
+                        <p class="text-xs text-cocoa font-semibold">От 35 отзива в Google</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Review Topic Filter -->
+            <div class="flex flex-wrap items-center gap-2 mb-8">
+                <button type="button" onclick="filterReviews('all')" id="rev-btn-all" class="rev-filter-btn review-filter-active px-4 py-2 rounded-xl bg-sand text-espresso border border-espresso/15 text-xs font-bold transition-all">
+                    Всички впечатления
+                </button>
+                <button type="button" onclick="filterReviews('toddlers')" id="rev-btn-toddlers" class="rev-filter-btn px-4 py-2 rounded-xl bg-sand text-espresso border border-espresso/15 text-xs font-bold transition-all">
+                    За деца 1+ г.
+                </button>
+                <button type="button" onclick="filterReviews('ambiance')" id="rev-btn-ambiance" class="rev-filter-btn px-4 py-2 rounded-xl bg-sand text-espresso border border-espresso/15 text-xs font-bold transition-all">
+                    Атмосфера и чистота
+                </button>
+            </div>
+
+            <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIRECT CONTACT & LOCATION ("СВЪРЖЕТЕ СЕ С НАС" & "КЪДЕ ДА НИ НАМЕРИТЕ") -->
+    <!-- ===================================================================== -->
+    <footer id="contacts" class="bg-sand border-t border-espresso/10 pt-16 pb-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-honey/20 text-honeyDark text-xs font-extrabold uppercase tracking-widest">
+                    Контакти и локация
+                </span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-espresso">
+                    Свържете се с нас
+                </h2>
+                <p class="text-sm sm:text-base text-cocoa">
+                    Очакваме ви в кв. Манастирски ливади на ул. „Боян Петров“ 11. За информация, свободни маси или организиране на празник — просто ни се обадете.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+                <!-- Prominent Phone Contact Card (5 cols) -->
+                <div class="lg:col-span-5 rounded-[2rem] bg-espresso text-cream p-7 sm:p-9 shadow-editorial flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <span class="inline-block px-3 py-1 rounded-full bg-honey/20 text-honey text-[11px] font-extrabold uppercase tracking-wider">
+                            Директна телефонна връзка
+                        </span>
+                        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-cream">
+                            Обадете ни се директно
+                        </h3>
+                        <p class="text-xs sm:text-sm text-cream/80 leading-relaxed">
+                            Свържете се с нашия екип, за да проверите дали има свободна масичка до игралната зона, да попитате за свободни дати за личен празник или да зададете всеки въпрос.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-cream/5 border border-cream/15 space-y-4">
+                        <a href="tel:+359884846346" class="block font-serif text-4xl sm:text-5xl font-bold text-honey hover:text-cream transition-colors tracking-tight">
+                            088 484 6346
+                        </a>
+
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <a href="tel:+359884846346" class="flex-1 py-3.5 px-5 rounded-xl bg-honey text-cream font-extrabold text-xs sm:text-sm text-center hover:bg-honeyDark transition-all shadow-honey">
+                                📞 Позвъни сега
+                            </a>
+                            <button type="button" onclick="copyPhoneNumber()" class="py-3.5 px-4 rounded-xl bg-cream/10 border border-cream/20 text-cream font-bold text-xs sm:text-sm hover:bg-cream/20 transition-all">
+                                Копирай номера
+                            </button>
+                        </div>
+                        <p id="copy-toast" class="hidden text-xs font-bold text-honey">
+                            ✓ Номерът 088 484 6346 е копиран!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mon–Sun Schedule Card (3 cols) -->
+                <div class="lg:col-span-3 rounded-[2rem] bg-cream border border-espresso/15 p-7 shadow-soft flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <h3 class="font-serif text-2xl font-bold text-espresso">Работно време</h3>
+                            <span id="schedule-badge" class="px-2.5 py-1 rounded-full bg-sageLight text-sage text-[11px] font-extrabold">
+                                Всеки ден
+                            </span>
+                        </div>
+                        <ul id="schedule-list" class="space-y-2 text-xs sm:text-sm">
+                            <li data-day="1" class="flex justify-between py-1.5 border-b border-espresso/10"><span>Понеделник</span><span class="font-bold">11:00–19:00</span></li>
+                            <li data-day="2" class="flex justify-between py-1.5 border-b border-espresso/10"><span>Вторник</span><span class="font-bold">11:00–19:00</span></li>
+                            <li data-day="3" class="flex justify-between py-1.5 border-b border-espresso/10"><span>Сряда</span><span class="font-bold">11:00–19:00</span></li>
+                            <li data-day="4" class="flex justify-between py-1.5 border-b border-espresso/10"><span>Четвъртък</span><span class="font-bold">11:00–19:00</span></li>
+                            <li data-day="5" class="flex justify-between py-1.5 border-b border-espresso/10"><span>Петък</span><span class="font-bold">11:00–19:00</span></li>
+                            <li data-day="6" class="flex justify-between py-1.5 border-b border-espresso/10"><span>Събота</span><span class="font-bold text-honeyDark">11:00–19:00</span></li>
+                            <li data-day="0" class="flex justify-between py-1.5"><span>Неделя</span><span class="font-bold text-honeyDark">11:00–19:00</span></li>
+                        </ul>
+                    </div>
+                    <p class="text-[11px] text-cocoa pt-4 border-t border-espresso/10 mt-4">
+                        Работим без почивен ден от 11:00 до 19:00 ч.
+                    </p>
+                </div>
+
+                <!-- Address & Stylized Neighborhood Map Card (4 cols) -->
+                <div class="lg:col-span-4 rounded-[2rem] bg-cream border border-espresso/15 p-7 shadow-soft flex flex-col justify-between space-y-4">
+                    <div>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-sage">Къде да ни намерите</span>
+                        <h3 class="font-serif text-2xl font-bold text-espresso mt-1">
+                            кв. Манастирски ливади
+                        </h3>
+                        <p class="text-sm font-bold text-cocoa mt-1">
+                            ул. „Боян Петров“ 11, 1404 София
+                        </p>
+                    </div>
+
+                    <!-- Stylized Interactive Neighborhood Map Graphic -->
+                    <div class="rounded-2xl overflow-hidden border border-espresso/15 bg-sand h-44 relative group">
+                        <svg viewBox="0 0 360 180" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Карта на локацията на ул. Боян Петров 11 в кв. Манастирски ливади">
+                            <rect width="360" height="180" fill="#F2EAE0"/>
+                            <rect x="18" y="14" width="110" height="58" rx="10" fill="#E5D9C8"/>
+                            <rect x="150" y="14" width="192" height="58" rx="10" fill="#E5D9C8"/>
+                            <rect x="18" y="98" width="110" height="68" rx="10" fill="#DCE4DB"/>
+                            <rect x="150" y="98" width="192" height="68" rx="10" fill="#E5D9C8"/>
+
+                            <!-- Streets -->
+                            <path d="M0 85H360" stroke="#FAF6F0" stroke-width="14"/>
+                            <path d="M139 0V180" stroke="#FAF6F0" stroke-width="12"/>
+
+                            <text x="72" y="88" fill="#5C4F45" font-size="8.5" font-weight="700" text-anchor="middle">ул. „Боян Петров“ 11</text>
+                            <text x="139" y="42" fill="#5C4F45" font-size="7.5" font-weight="700" text-anchor="middle" transform="rotate(-90 139 42)">Манастирски ливади</text>
+
+                            <!-- Pin -->
+                            <circle cx="139" cy="85" r="22" fill="#C8963E" fill-opacity="0.25"/>
+                            <circle cx="139" cy="85" r="8.5" fill="#C8963E" stroke="#2C241E" stroke-width="2.3"/>
+
+                            <rect x="158" y="64" width="168" height="42" rx="11" fill="#2C241E"/>
+                            <text x="242" y="81" fill="#FAF6F0" font-size="10" font-weight="800" text-anchor="middle">Little bee Premium</text>
+                            <text x="242" y="95" fill="#C8963E" font-size="8" font-weight="700" text-anchor="middle">ул. „Боян Петров“ 11, 1404 София</text>
+                        </svg>
+                    </div>
+
+                    <a href="https://maps.app.goo.gl/eFzvwpVq8v1Hb7VY6?g_st=ic" target="_blank" rel="noopener" class="w-full py-3.5 px-5 rounded-xl bg-sand text-espresso border border-espresso/15 font-bold text-xs sm:text-sm text-center hover:bg-espresso hover:text-cream transition-all">
+                        Отвори в Google Карти ↗
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-6 border-t border-espresso/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-cocoa">
+                <p><strong>Little bee Premium</strong> — Семейно кафене и детски кът • София</p>
+                <p>кв. Манастирски ливади, ул. „Боян Петров“ 11, 1404 София • Тел: 088 484 6346</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MOBILE FLOATING ONE-TAP CALL BAR                                      -->
+    <!-- ===================================================================== -->
+    <div class="fixed bottom-0 inset-x-0 z-40 sm:hidden p-3 bg-cream/95 backdrop-blur-md border-t border-espresso/10">
+        <a href="tel:+359884846346" class="w-full py-3.5 px-5 rounded-2xl bg-honey text-cream font-extrabold text-sm flex items-center justify-center gap-2 shadow-honey">
+            <span>📞</span>
+            <span>Обади се: 088 484 6346</span>
+        </a>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: SPACE EXPLORER, REVIEWS, COPY PHONE & LIVE SOFIA HOURS    -->
+    <!-- ===================================================================== -->
+    <script>
+        const ZONES_DATA = {
+            salon: {
+                badge: 'Зона 01 • Слънчевият салон и кафе',
+                title: 'Светлина, топлина и комфорт за родителите',
+                description: 'Просторен салон с високи панорамни прозорци и ефирни бели завеси, които пропускат мека дневна светлина през целия ден. Удобните тапицирани столове и дървени маси са разположени така, че да имате пространство, спокойна музика и пряк поглед към игралната зона.',
+                highlights: [
+                    'Панорамни прозорци от пода до тавана и естествена дневна светлина',
+                    'Удобни меки столове и естествени дървени масички в топли тонове',
+                    'Спокойна, ненатрапчива музика и уютна атмосфера за разговор или почивка'
+                ],
+                svg: `
+                    <svg viewBox="0 0 360 220" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="360" height="220" rx="18" fill="#FAF6F0"/>
+                        <rect x="28" y="20" width="304" height="115" rx="10" fill="#EBF2F5" stroke="#2C241E" stroke-width="1.8"/>
+                        <line x1="130" y1="20" x2="130" y2="135" stroke="#2C241E" stroke-width="1.6"/>
+                        <line x1="230" y1="20" x2="230" y2="135" stroke="#2C241E" stroke-width="1.6"/>
+                        <polygon points="55,24 210,24 260,180 85,180" fill="#C8963E" fill-opacity="0.14"/>
+                        <!-- Wooden Table & Chairs -->
+                        <path d="M95 142C95 128 104 122 114 122C124 122 131 128 131 142V165H95V142Z" fill="#D5C6B3" stroke="#2C241E" stroke-width="1.7"/>
+                        <path d="M229 142C229 128 238 122 248 122C258 122 265 128 265 142V165H229V142Z" fill="#D5C6B3" stroke="#2C241E" stroke-width="1.7"/>
+                        <rect x="122" y="148" width="116" height="9" rx="4.5" fill="#C49A6C" stroke="#2C241E" stroke-width="1.7"/>
+                        <rect x="177" y="157" width="6" height="40" fill="#2C241E"/>
+                        <rect x="156" y="195" width="48" height="5" rx="2.5" fill="#2C241E"/>
+                        <!-- Coffee cups -->
+                        <rect x="145" y="138" width="13" height="10" rx="2.5" fill="#FFFFFF" stroke="#2C241E" stroke-width="1.5"/>
+                        <rect x="200" y="138" width="13" height="10" rx="2.5" fill="#FFFFFF" stroke="#2C241E" stroke-width="1.5"/>
+                    </svg>
+                `
+            },
+            play: {
+                badge: 'Зона 02 • Защитената детска зона',
+                title: 'Безопасна игра за малки откриватели (1+ г.)',
+                description: 'Ограденият с елегантна дървена ограда детски кът е проектиран специално за прохождащи деца и малчугани над 1 година. Меките настилки, сухият басейн с пастелни топчета и подбраните играчки осигуряват свободна и сигурна игра на една ръка разстояние от родителите.',
+                highlights: [
+                    'Оградено пространство с дървена ограда за пълна сигурност на деца 1+ г.',
+                    'Меки подови настилки и сух басейн с топчета в нежни цветове',
+                    'Видимост от всяка маса в салона — без отделени, скрити помещения'
+                ],
+                svg: `
+                    <svg viewBox="0 0 360 220" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="360" height="220" rx="18" fill="#FAF6F0"/>
+                        <!-- Soft Play Mat -->
+                        <rect x="40" y="65" width="280" height="115" rx="22" fill="#E8EDE7" stroke="#6E7F6B" stroke-width="2"/>
+                        <!-- Ball Pit -->
+                        <ellipse cx="180" cy="122" rx="95" ry="38" fill="#FAF6F0" stroke="#C8963E" stroke-width="2.5"/>
+                        <circle cx="135" cy="118" r="10" fill="#C8963E"/>
+                        <circle cx="158" cy="112" r="10" fill="#6E7F6B"/>
+                        <circle cx="182" cy="116" r="10" fill="#E5D9C8"/>
+                        <circle cx="206" cy="112" r="10" fill="#C8963E"/>
+                        <circle cx="226" cy="120" r="10" fill="#D58E7E"/>
+                        <circle cx="148" cy="132" r="10" fill="#FFFFFF" stroke="#2C241E" stroke-width="1"/>
+                        <circle cx="172" cy="134" r="10" fill="#C8963E"/>
+                        <circle cx="196" cy="132" r="10" fill="#6E7F6B"/>
+                        <circle cx="216" cy="134" r="10" fill="#E5D9C8"/>
+                        <!-- Wooden Fence Front -->
+                        <path d="M36 154H324M36 174H324" stroke="#D5C6B3" stroke-width="3.5"/>
+                        <rect x="52" y="142" width="9" height="48" rx="4" fill="#FAF6F0" stroke="#2C241E" stroke-width="1.5"/>
+                        <rect x="92" y="142" width="9" height="48" rx="4" fill="#FAF6F0" stroke="#2C241E" stroke-width="1.5"/>
+                        <rect x="132" y="142" width="9" height="48" rx="4" fill="#FAF6F0" stroke="#2C241E" stroke-width="1.5"/>
+                        <rect x="172" y="142" width="9" height="48" rx="4" fill="#FAF6F0" stroke="#2C241E" stroke-width="1.5"/>
+                        <rect x="212" y="142" width="9" height="48" rx="4" fill="#FAF6F0" stroke="#2C241E" stroke-width="1.5"/>
+                        <rect x="252" y="142" width="9" height="48" rx="4" fill="#FAF6F0" stroke="#2C241E" stroke-width="1.5"/>
+                        <rect x="292" y="142" width="9" height="48" rx="4" fill="#FAF6F0" stroke="#2C241E" stroke-width="1.5"/>
+                    </svg>
+                `
+            },
+            events: {
+                badge: 'Зона 03 • Кът за семейни тържества',
+                title: 'Лични празници и рождени дни с индивидуално внимание',
+                description: 'Пространството на Little bee Premium е чудесен избор за първи или втори рожден ден, семейно събиране или специален детски повод. Подреждаме салона според вашите желания, за да се почувствате като у дома си с най-близките хора.',
+                highlights: [
+                    'Възможност за организиране на лични празници и рождени дни',
+                    'Индивидуално внимание към подредбата, атмосферата и ритъма на събитието',
+                    'Директно обсъждане на детайлите и свободните дати по телефона'
+                ],
+                svg: `
+                    <svg viewBox="0 0 360 220" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="360" height="220" rx="18" fill="#FAF6F0"/>
+                        <!-- Festive Garland -->
+                        <path d="M35 34C110 72 250 72 325 34" stroke="#2C241E" stroke-width="1.6"/>
+                        <polygon points="85,48 98,68 110,52" fill="#C8963E"/>
+                        <polygon points="145,58 156,79 169,60" fill="#6E7F6B"/>
+                        <polygon points="205,58 216,79 229,60" fill="#E5D9C8"/>
+                        <polygon points="260,48 272,68 284,50" fill="#C8963E"/>
+                        <!-- Pastel Balloons -->
+                        <ellipse cx="78" cy="115" rx="18" ry="23" fill="#C8963E" fill-opacity="0.85" stroke="#2C241E" stroke-width="1.5"/>
+                        <ellipse cx="104" cy="102" rx="16" ry="21" fill="#E8EDE7" stroke="#2C241E" stroke-width="1.5"/>
+                        <path d="M78 138L74 176M104 123L98 176" stroke="#2C241E" stroke-width="1.3"/>
+                        <!-- Celebration Cake Stand -->
+                        <rect x="165" y="134" width="68" height="28" rx="6" fill="#FFFFFF" stroke="#2C241E" stroke-width="1.7"/>
+                        <rect x="177" y="114" width="44" height="20" rx="5" fill="#F2EAE0" stroke="#2C241E" stroke-width="1.7"/>
+                        <line x1="199" y1="98" x2="199" y2="114" stroke="#C8963E" stroke-width="3"/>
+                        <circle cx="199" cy="93" r="4" fill="#C8963E"/>
+                        <path d="M150 164H248" stroke="#2C241E" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M199 164V186M180 186H218" stroke="#2C241E" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                `
+            }
+        };
+
+        const REVIEWS_DATA = [
+            {
+                author: 'Вероника Миразчийска',
+                role: 'Местен гид • Google отзив',
+                initials: 'ВМ',
+                tag: 'toddlers',
+                quote: '„Отлично място! С дъщеря ми (1+ г.) се влюбихме в него от пръв поглед — чисто, светло и създадено с много вкус и грижа за децата и родителите.“'
+            },
+            {
+                author: 'Cveta Markova',
+                role: '7 отзива • Google отзив',
+                initials: 'CM',
+                tag: 'ambiance',
+                quote: '„Прекрасна светла атмосфера с панорамни прозорци и много спокойствие. Докато пиеш кафето си, виждаш детето си през цялото време.“'
+            },
+            {
+                author: 'Семейство Димитрови',
+                role: 'Гости в кв. Манастирски ливади',
+                initials: 'СД',
+                tag: 'toddlers',
+                quote: '„Любимото ни място в квартала за следобедна среща. Ограденият детски кът с басейна с топчета е чудесен за малки деца, а отношението е винаги топло.“'
+            }
+        ];
+
+        function selectZone(zoneKey) {
+            document.querySelectorAll('.zone-tab').forEach(btn => btn.classList.remove('zone-tab-active'));
+            document.getElementById('zone-btn-' + zoneKey).classList.add('zone-tab-active');
+
+            const data = ZONES_DATA[zoneKey];
+            const container = document.getElementById('zone-showcase-container');
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-cream border border-espresso/15 text-xs font-extrabold text-honeyDark">
+                            ${data.badge}
+                        </span>
+                        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+                            ${data.title}
+                        </h3>
+                        <p class="text-sm sm:text-base text-cocoa leading-relaxed">
+                            ${data.description}
+                        </p>
+                        <ul class="space-y-2.5 pt-2 text-xs sm:text-sm font-semibold text-espresso">
+                            ${data.highlights.map(item => `
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-honeyDark font-extrabold">✓</span>
+                                    <span>${item}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                        <div class="pt-3">
+                            <a href="tel:+359884846346" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-espresso text-cream font-bold text-xs sm:text-sm hover:bg-cocoa transition-all">
+                                <span>📞</span>
+                                <span>Попитайте за свободни часове: 088 484 6346</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5">
+                        <div class="rounded-3xl bg-cream p-4 border border-espresso/10 shadow-soft">
+                            ${data.svg}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function filterReviews(topic) {
+            document.querySelectorAll('.rev-filter-btn').forEach(btn => btn.classList.remove('review-filter-active'));
+            document.getElementById('rev-btn-' + topic).classList.add('review-filter-active');
+
+            const filtered = topic === 'all'
+                ? REVIEWS_DATA
+                : REVIEWS_DATA.filter(r => r.tag === topic);
+
+            const grid = document.getElementById('reviews-grid');
+            grid.innerHTML = filtered.map(r => `
+                <article class="rounded-[2rem] bg-sand border border-espresso/10 p-7 shadow-soft flex flex-col justify-between space-y-5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-espresso text-cream font-bold flex items-center justify-center text-xs">
+                                ${r.initials}
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm text-espresso">${r.author}</p>
+                                <p class="text-[11px] text-cocoa">${r.role}</p>
+                            </div>
+                        </div>
+                        <span class="text-honeyDark text-xs font-extrabold">★★★★★</span>
+                    </div>
+                    <p class="font-serif text-xl sm:text-2xl font-bold text-espresso italic leading-snug">
+                        ${r.quote}
+                    </p>
+                </article>
+            `).join('');
+        }
+
+        function copyPhoneNumber() {
+            const phone = '088 484 6346';
+            const tempInput = document.createElement('input');
+            tempInput.value = phone;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        function updateSofiaLiveStatus() {
+            const now = new Date();
+            const sofiaNow = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Sofia' }));
+            const day = sofiaNow.getDay();
+            const hour = sofiaNow.getHours();
+
+            const isOpen = hour >= 11 && hour < 19;
+            const statusText = isOpen
+                ? 'Отворено днес 11:00–19:00'
+                : 'Затворено — отваря в 11:00';
+            const dotClass = isOpen
+                ? 'w-2.5 h-2.5 rounded-full bg-emerald-600'
+                : 'w-2.5 h-2.5 rounded-full bg-honey';
+
+            document.getElementById('live-status-dot').className = dotClass;
+            document.getElementById('live-status-text').textContent = statusText;
+            document.getElementById('mobile-status-dot').className = dotClass;
+            document.getElementById('mobile-status-text').textContent = statusText;
+            document.getElementById('schedule-badge').textContent = isOpen ? 'Отворено сега' : '11:00–19:00';
+
+            const currentDayRow = document.querySelector(`#schedule-list li[data-day="${day}"]`);
+            if (currentDayRow) {
+                currentDayRow.classList.add('text-honeyDark', 'font-extrabold');
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectZone('salon');
+            filterReviews('all');
+            updateSofiaLiveStatus();
+        });
+    </script>
+</body>
+</html>
